@@ -294,7 +294,9 @@
 
             calculateCLV(); // Initial calculation
 
-            // --- AI Simulator Logic ---
+            // --- AI Simulator Logic with REAL Gemini API ---
+            const GEMINI_API_KEY = "MASUKKAN_API_KEY_ANDA_DISINI"; // <-- GANTI DENGAN API KEY ANDA
+            
             const generateButton = document.getElementById('generateButton');
             const aiResult = document.getElementById('aiResult');
             const loader = document.getElementById('loader');
@@ -302,61 +304,68 @@
             const aiMessage = document.getElementById('aiMessage');
             const aiExplanation = document.getElementById('aiExplanation');
 
-            // Pre-defined responses for simulation based on keywords
-            const aiResponses = {
-                dormant: {
-                    message: "Halo selamat siang Bapak Budi, kami dari AHASS Dealer.<br><br>Menurut data kami, motor Vario 150 kesayangan Bapak sudah sekitar 8 bulan nih tidak mampir untuk servis. Semoga motornya sehat selalu ya, Pak.<br><br>Agar performa dan efisiensi bensinnya tetap prima, kami undang Bapak untuk melakukan servis dalam waktu dekat. Ada promo khusus \"Paket Servis Anti Gredek\" lho bulan ini.<br><br>Apakah Bapak ada waktu luang minggu ini? Kami bantu booking jadwalnya agar bebas antri. 😊",
-                    explanation: "<strong>Pesan ini efektif karena:</strong><br><strong>Personal:</strong> Menyebut nama & tipe motor.<br><strong>Kontekstual:</strong> Menyebut data terakhir servis (8 bulan) yang menunjukkan perhatian.<br><strong>Memberi Solusi:</strong> Menawarkan booking untuk mengatasi masalah antrian dan promo yang relevan."
-                },
-                new_feedback: {
-                    message: "Selamat sore Ibu Siska, kami dari AHASS Dealer. Terima kasih sudah mempercayakan servis KPB pertama untuk motor Scoopy barunya hari ini.<br><br>Bagaimana Bu, apakah ada yang ingin ditanyakan atau ada kendala setelah servis? Kepuasan Ibu adalah prioritas kami.<br><br>Sebagai ucapan terima kasih, kami berikan voucher diskon 10% untuk pembelian aksesoris resmi Honda. Sampai jumpa di servis berikutnya ya, Bu!",
-                    explanation: "<strong>Pesan ini efektif karena:</strong><br><strong>Tepat Waktu:</strong> Dikirim di hari yang sama setelah servis.<br><strong>Proaktif:</strong> Membuka ruang untuk feedback, menunjukkan kepedulian.<br><strong>Memberi Nilai Tambah:</strong> Voucher diskon memberikan insentif untuk kembali."
-                },
-                enthusiast_community: {
-                    message: "Halo Mas Budi, salam satu aspal dari AHASS Dealer!<br><br>Melihat passion Mas Budi pada CBR150R-nya, kami ingin mengundang Mas Budi ke acara \"Kopdar & Coaching Clinic Perawatan Motor Sport\" akhir pekan ini. Gratis & terbatas hanya untuk pelanggan setia kami.<br><br>Kami juga baru kedatangan beberapa aksesoris racing resmi untuk CBR lho. Mau kami kirimkan katalognya via WhatsApp?<br><br>Ditunggu kehadirannya, Mas!",
-                    explanation: "<strong>Pesan ini efektif karena:</strong><br><strong>Sangat Personal:</strong> Mengakui hobi pelanggan.<br><strong>Eksklusif:</strong> Undangan acara khusus menciptakan rasa dihargai.<br><strong>Relevan:</strong> Penawaran aksesoris sangat sesuai dengan profil & minat pelanggan."
-                },
-                default: {
-                     message: "Tentu, saya akan membuatkan draf pesannya. Berdasarkan permintaan Anda, berikut adalah draf pesan yang bisa digunakan untuk menghubungi pelanggan tersebut dan mengajaknya melakukan servis kembali.",
-                     explanation: "<strong>Pesan ini dibuat berdasarkan input Anda.</strong> AI dapat membantu merangkai kata-kata yang lebih personal dan efektif untuk berbagai skenario pelanggan."
-                }
-            };
+            generateButton.addEventListener('click', async function () {
+                const userPrompt = aiPrompt.value;
 
-            generateButton.addEventListener('click', function () {
-                const promptText = aiPrompt.value.toLowerCase();
-                let response;
-
-                if (promptText.trim() === "") {
+                if (userPrompt.trim() === "") {
                     alert("Mohon masukkan skenario Anda di dalam kotak teks.");
                     return;
                 }
 
-                // Simple keyword matching for simulation
-                if (promptText.includes('vario') && (promptText.includes('tidak servis') || promptText.includes('lama'))) {
-                    response = aiResponses.dormant;
-                } else if (promptText.includes('scoopy') && (promptText.includes('kpb') || promptText.includes('baru'))) {
-                    response = aiResponses.new_feedback;
-                } else if (promptText.includes('cbr') && (promptText.includes('touring') || promptText.includes('komunitas'))) {
-                    response = aiResponses.enthusiast_community;
-                } else {
-                    response = aiResponses.default;
-                    // To make it slightly more dynamic, let's try to extract a name if possible
-                    const nameMatch = aiPrompt.value.match(/bernama (\w+)/i);
-                    const customerName = nameMatch ? nameMatch[1] : "pelanggan";
-                    response.message = `Tentu, saya akan membuatkan draf pesannya. Berdasarkan permintaan Anda, berikut adalah draf pesan yang bisa digunakan untuk menghubungi ${customerName} dan mengajaknya melakukan servis kembali.`
-                }
-
                 aiResult.classList.add('hidden');
                 loader.style.display = 'flex';
+                generateButton.disabled = true; // Menonaktifkan tombol saat proses berjalan
 
-                // Simulate API call delay
-                setTimeout(() => {
-                    loader.style.display = 'none';
-                    aiMessage.innerHTML = response.message;
-                    aiExplanation.innerHTML = response.explanation;
+                // System instruction untuk mengarahkan AI
+                const systemPrompt = `Anda adalah asisten CRM (Customer Relationship Management) yang sangat ahli untuk dealer motor. Tugas Anda adalah membuat draf pesan WhatsApp yang singkat, ramah, personal, dan efektif berdasarkan skenario yang diberikan. Selalu sapa pelanggan dengan namanya jika disebutkan. Jangan pernah menggunakan format JSON atau markdown. Langsung tulis pesannya saja.`;
+
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${GEMINI_API_KEY}`;
+
+                const payload = {
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    contents: [{
+                        parts: [{ text: userPrompt }]
+                    }]
+                };
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API request failed with status ${response.status}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    const candidate = result.candidates?.[0];
+                    let generatedText = "Maaf, terjadi kesalahan saat memproses permintaan Anda. Silakan coba lagi.";
+                    
+                    if (candidate && candidate.content?.parts?.[0]?.text) {
+                        generatedText = candidate.content.parts[0].text;
+                    }
+
+                    // Menampilkan hasil ke UI
+                    aiMessage.innerHTML = generatedText.replace(/\n/g, '<br>');
+                    aiExplanation.innerHTML = `<strong>Pesan ini dibuat oleh Gemini AI</strong> berdasarkan skenario Anda untuk menciptakan komunikasi yang lebih personal dan efektif.`;
                     document.getElementById('aiTimestamp').textContent = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                     aiResult.classList.remove('hidden');
-                }, 1500);
+
+                } catch (error) {
+                    console.error("Error calling Gemini API:", error);
+                    alert("Gagal terhubung dengan AI. Pastikan API Key Anda valid dan periksa koneksi internet.");
+                    aiResult.classList.add('hidden');
+                } finally {
+                    loader.style.display = 'none';
+                    generateButton.disabled = false; // Mengaktifkan kembali tombol
+                }
             });
         });
     </script>
