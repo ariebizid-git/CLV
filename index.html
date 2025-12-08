@@ -9,260 +9,154 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8f9fa;
-        }
-        .honda-red {
-            background-color: #d90000;
-        }
-        .honda-red-text {
-            color: #d90000;
-        }
-        .slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
-            background: #d90000;
-            border-radius: 50%;
-            cursor: pointer;
-            border: 2px solid white;
-            box-shadow: 0 0 5px rgba(0,0,0,0.3);
-        }
-        .slider-track {
-            width: 100%;
-            height: 8px;
-            background: #e2e8f0;
-            border-radius: 9999px;
-        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+        .honda-red { background-color: #d90000; }
+        .honda-red-text { color: #d90000; }
+        
+        /* Custom Slider Styling */
+        input[type='range'] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
         input[type='range']::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            appearance: none;
-            width: 20px;
-            height: 20px;
-            background: #d90000;
-            border-radius: 50%;
-            cursor: pointer;
-            margin-top: -6px; /* Center thumb on track */
-            border: 2px solid white;
-            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+            -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%;
+            background: #d90000; cursor: pointer; margin-top: -8px; 
+            border: 2px solid white; box-shadow: 0 0 5px rgba(0,0,0,0.3);
         }
-        input[type='range']::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
-            background: #d90000;
-            border-radius: 50%;
-            cursor: pointer;
-            border: 2px solid white;
-            box-shadow: 0 0 5px rgba(0,0,0,0.3);
+        input[type='range']::-webkit-slider-runnable-track {
+            width: 100%; height: 6px; background: #e2e8f0; border-radius: 5px;
         }
-        .tooltip {
-            position: relative;
-            display: inline-block;
-        }
+
+        /* Tooltip */
+        .tooltip { position: relative; display: inline-block; }
         .tooltip .tooltiptext {
-            visibility: hidden;
-            width: 220px;
-            background-color: #555;
-            color: #fff;
-            text-align: center;
-            border-radius: 6px;
-            padding: 5px 10px;
-            position: absolute;
-            z-index: 1;
-            bottom: 125%;
-            left: 50%;
-            margin-left: -110px;
-            opacity: 0;
-            transition: opacity 0.3s;
-            font-size: 12px;
-            font-weight: 400;
+            visibility: hidden; width: 200px; background-color: #333; color: #fff;
+            text-align: center; border-radius: 6px; padding: 5px; position: absolute;
+            z-index: 1; bottom: 125%; left: 50%; margin-left: -100px; opacity: 0; transition: opacity 0.3s; font-size: 12px;
         }
-        .tooltip .tooltiptext::after {
-            content: "";
-            position: absolute;
-            top: 100%;
-            left: 50%;
-            margin-left: -5px;
-            border-width: 5px;
-            border-style: solid;
-            border-color: #555 transparent transparent transparent;
-        }
-        .tooltip:hover .tooltiptext {
-            visibility: visible;
-            opacity: 1;
-        }
+        .tooltip:hover .tooltiptext { visibility: visible; opacity: 1; }
+
+        /* Loader Animation */
         .loader {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #d90000;
-            border-radius: 50%;
-            width: 30px;
-            height: 30px;
-            animation: spin 1s linear infinite;
+            border: 4px solid #f3f3f3; border-top: 4px solid #d90000;
+            border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite;
         }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-        .whatsapp-chat {
-            background-image: url('https://i.pinimg.com/736x/8c/98/99/8c98994518b575bfd8c949e91d20548b.jpg');
-            background-size: contain;
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .whatsapp-bg {
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+            background-color: #E5DDD5;
         }
     </style>
 </head>
 <body class="text-gray-800">
 
-    <!-- Header -->
-    <header class="bg-white shadow-md p-4 sticky top-0 z-10">
-        <div class="container mx-auto flex justify-center items-center h-10">
-            <h1 class="text-lg md:text-2xl font-extrabold honda-red-text">CLV & AI Engagement Simulator</h1>
+    <header class="bg-white shadow-md p-4 sticky top-0 z-20">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-extrabold honda-red-text flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                CLV & AI Engagement
+            </h1>
+            <span class="text-xs font-mono bg-gray-100 px-2 py-1 rounded">v2.0 Stable</span>
         </div>
     </header>
 
     <main class="container mx-auto p-4 md:p-8">
         
-        <!-- Introduction -->
-        <section class="text-center mb-12">
-            <h2 class="text-3xl md:text-4xl font-extrabold mb-2">Pahami Aset Terbesar Anda: Pelanggan Setia</h2>
-            <p class="max-w-3xl mx-auto text-gray-600">Berapa nilai seorang pelanggan bagi dealer Anda dalam jangka panjang? Gunakan kalkulator interaktif ini untuk menghitung <strong>Customer Lifetime Value (CLV)</strong> dan temukan cara strategis untuk meningkatkannya dengan bantuan simulasi AI.</p>
+        <section class="text-center mb-10">
+            <h2 class="text-3xl font-extrabold mb-3">Loyalitas Pelanggan = Profit</h2>
+            <p class="max-w-2xl mx-auto text-gray-600">Hitung nilai jangka panjang (CLV) pelanggan Anda dan gunakan AI untuk membuat pesan personal agar mereka kembali servis.</p>
         </section>
 
-        <!-- Main Content Grid -->
         <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
 
-            <!-- CLV Calculator (Left Side) -->
-            <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg">
-                <h3 class="text-2xl font-bold mb-4 border-b pb-3 flex items-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 honda-red-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
-                    Kalkulator Interaktif CLV
-                </h3>
+            <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                <h3 class="text-xl font-bold mb-6 border-b pb-2 text-gray-700">1. Hitung Potensi (CLV)</h3>
                 
-                <div class="bg-gray-100 p-3 rounded-lg text-center my-4">
-                    <p class="font-mono text-sm md:text-base text-gray-700">CLV = (AOV) x (Frekuensi) x (Masa Loyalitas)</p>
-                </div>
-
-                <!-- Input AOV -->
                 <div class="mb-6">
-                    <label for="aov" class="font-semibold text-gray-700 block mb-2 flex justify-between items-center">
-                        <span>Nilai Transaksi Rata-rata (AOV)</span>
-                        <div class="tooltip">
-                             <span class="font-mono text-sm cursor-pointer honda-red-text border border-red-300 rounded-full w-5 h-5 flex items-center justify-center">?</span>
-                            <span class="tooltiptext">Total biaya jasa servis + pembelian oli/suku cadang dalam satu kunjungan.</span>
-                        </div>
+                    <label class="font-semibold text-gray-700 flex justify-between text-sm mb-2">
+                        Rata-rata Transaksi (AOV)
+                        <span class="tooltip cursor-pointer text-gray-400">ℹ️<span class="tooltiptext">Total biaya jasa + sparepart per kunjungan.</span></span>
                     </label>
-                    <input type="range" id="aov" min="100000" max="1000000" step="10000" value="250000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
-                    <div class="text-center font-bold text-lg honda-red-text mt-2" id="aovValue">Rp 250.000</div>
+                    <input type="range" id="aov" min="100000" max="1000000" step="10000" value="250000" class="w-full">
+                    <div class="text-right font-bold honda-red-text mt-1" id="aovValue">Rp 250.000</div>
                 </div>
 
-                <!-- Input Frequency -->
                 <div class="mb-6">
-                    <label for="frequency" class="font-semibold text-gray-700 block mb-2 flex justify-between items-center">
-                        <span>Frekuensi Servis per Tahun</span>
-                        <div class="tooltip">
-                             <span class="font-mono text-sm cursor-pointer honda-red-text border border-red-300 rounded-full w-5 h-5 flex items-center justify-center">?</span>
-                            <span class="tooltiptext">Berapa kali rata-rata satu pelanggan melakukan servis di dealer Anda dalam setahun?</span>
-                        </div>
+                    <label class="font-semibold text-gray-700 flex justify-between text-sm mb-2">
+                        Frekuensi Servis (per Tahun)
+                        <span class="tooltip cursor-pointer text-gray-400">ℹ️<span class="tooltiptext">Berapa kali pelanggan datang dalam setahun.</span></span>
                     </label>
-                    <input type="range" id="frequency" min="1" max="6" step="0.5" value="3" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
-                    <div class="text-center font-bold text-lg honda-red-text mt-2" id="frequencyValue">3x</div>
+                    <input type="range" id="frequency" min="1" max="12" step="1" value="3" class="w-full">
+                    <div class="text-right font-bold honda-red-text mt-1" id="frequencyValue">3x</div>
                 </div>
 
-                <!-- Input Lifetime -->
-                <div class="mb-6">
-                    <label for="lifetime" class="font-semibold text-gray-700 block mb-2 flex justify-between items-center">
-                        <span>Rata-rata Masa Loyalitas (Tahun)</span>
-                        <div class="tooltip">
-                             <span class="font-mono text-sm cursor-pointer honda-red-text border border-red-300 rounded-full w-5 h-5 flex items-center justify-center">?</span>
-                            <span class="tooltiptext">Perkiraan berapa lama seorang pelanggan akan terus kembali sebelum menjual motornya atau pindah bengkel.</span>
-                        </div>
+                <div class="mb-8">
+                    <label class="font-semibold text-gray-700 flex justify-between text-sm mb-2">
+                        Masa Loyalitas (Tahun)
+                        <span class="tooltip cursor-pointer text-gray-400">ℹ️<span class="tooltiptext">Berapa tahun pelanggan bertahan sebelum pindah.</span></span>
                     </label>
-                    <input type="range" id="lifetime" min="1" max="10" step="0.5" value="4" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
-                    <div class="text-center font-bold text-lg honda-red-text mt-2" id="lifetimeValue">4 Tahun</div>
+                    <input type="range" id="lifetime" min="1" max="10" step="0.5" value="4" class="w-full">
+                    <div class="text-right font-bold honda-red-text mt-1" id="lifetimeValue">4 Tahun</div>
                 </div>
 
-                <!-- CLV Result -->
-                <div class="bg-red-50 p-4 rounded-lg text-center mt-6 border-l-4 border-red-500">
-                    <p class="font-semibold text-gray-800">Perkiraan Customer Lifetime Value (CLV)</p>
-                    <p class="text-4xl font-extrabold honda-red-text my-2" id="clvResult">Rp 3.000.000</p>
-                    <p class="text-xs text-gray-600">Setiap pelanggan loyal berpotensi menghasilkan pendapatan sebesar ini untuk bisnis after-sales Anda.</p>
+                <div class="bg-red-50 p-5 rounded-lg text-center border-l-4 border-red-600">
+                    <p class="text-sm text-gray-600 uppercase tracking-wide font-semibold">Customer Lifetime Value</p>
+                    <p class="text-3xl md:text-4xl font-extrabold honda-red-text my-2" id="clvResult">Rp 3.000.000</p>
+                    <p class="text-xs text-gray-500">Nilai satu pelanggan setia bagi bisnis Anda.</p>
                 </div>
             </div>
 
-            <!-- Improvement & AI Sim (Right Side) -->
-            <div class="lg:col-span-3">
-                <!-- Improvement Strategies -->
-                <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
-                    <h3 class="text-2xl font-bold mb-4 border-b pb-3 flex items-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 honda-red-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
-                        3 Cara Jitu Meningkatkan CLV
+            <div class="lg:col-span-3 flex flex-col gap-6">
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg border border-gray-100">
+                    <h3 class="text-xl font-bold mb-4 border-b pb-2 text-gray-700 flex items-center">
+                        2. AI Communication Simulator
+                        <span class="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-0.5 rounded-full">Gemini 1.5 Flash</span>
                     </h3>
-                    <div class="grid md:grid-cols-3 gap-4 text-center">
-                        <div class="bg-gray-50 p-4 rounded-lg">
-                            <div class="text-4xl mb-2">💰</div>
-                            <h4 class="font-bold">Tingkatkan AOV</h4>
-                            <p class="text-sm text-gray-600">Tawarkan jasa relevan (cross-sell), produk lebih baik (upsell), dan paket bundling servis.</p>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-lg">
-                            <div class="text-4xl mb-2">🔄</div>
-                            <h4 class="font-bold">Tingkatkan Frekuensi</h4>
-                            <p class="text-sm text-gray-600">Gunakan reminder cerdas, program loyalitas (5x servis gratis 1 oli), dan promo musiman.</p>
-                        </div>
-                        <div class="bg-gray-50 p-4 rounded-lg">
-                            <div class="text-4xl mb-2">🤝</div>
-                            <h4 class="font-bold">Perpanjang Loyalitas</h4>
-                            <p class="text-sm text-gray-600">Berikan pengalaman servis (CX) terbaik, bangun hubungan personal, & bentuk komunitas.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- AI Simulator -->
-                <div class="bg-white p-6 rounded-xl shadow-lg">
-                    <h3 class="text-2xl font-bold mb-4 border-b pb-3 flex items-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2 honda-red-text" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" /></svg>
-                        Simulasi AI: Personalized Engagement
-                    </h3>
-                    <p class="text-gray-600 mb-4">Uji coba dengan AI untuk membantu Anda membuat pesan personal guna membangun loyalitas pelanggan (strategi nomor 3).</p>
+                    
+                    <p class="text-sm text-gray-600 mb-4">Buat pesan WhatsApp personal untuk mengajak pelanggan kembali, berdasarkan data mereka.</p>
 
                     <div class="mb-4">
-                        <label for="aiPrompt" class="block text-sm font-medium text-gray-700">Masukkan Skenario Anda</label>
-                        <textarea id="aiPrompt" rows="3" class="mt-1 block w-full text-base border-gray-300 focus:outline-none focus:ring-red-500 focus:border-red-500 sm:text-sm rounded-md" placeholder="Contoh: Buatkan pesan WA untuk pelanggan bernama Budi, motornya Vario 150 sudah 8 bulan tidak servis."></textarea>
-                        <p class="text-xs text-gray-500 mt-1">Jelaskan situasi pelanggan dan apa yang Anda inginkan dari AI.</p>
+                        <label for="aiPrompt" class="block text-sm font-medium text-gray-700 mb-1">Skenario Pelanggan:</label>
+                        <textarea id="aiPrompt" rows="3" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none text-sm" placeholder="Contoh: Pelanggan nama Budi, motor Vario 125, sudah 8 bulan tidak servis. Ajak servis ganti oli bonus cuci motor."></textarea>
                     </div>
 
-                    <button id="generateButton" class="w-full honda-red text-white font-bold py-3 px-4 rounded-lg hover:bg-red-700 transition duration-300 flex items-center justify-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" /></svg>
-                        Generate Pesan dengan AI
+                    <button id="generateButton" class="w-full honda-red hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200 flex items-center justify-center gap-2">
+                        <span id="btnText">Buat Pesan Sekarang</span>
+                        <div id="loader" class="loader hidden"></div>
                     </button>
+                </div>
 
-                    <div id="aiResult" class="mt-6 hidden">
-                         <p class="font-semibold text-center mb-2">Hasil Draf Pesan dari AI:</p>
-                        <div class="whatsapp-chat p-4 rounded-lg border">
-                            <div class="bg-white p-3 rounded-lg max-w-sm shadow" style="border-radius: 7.5px 7.5px 7.5px 0;">
-                                <p class="font-bold text-sm" style="color: #028C74;">AHASS Dealer</p>
-                                <p class="text-sm" id="aiMessage"></p>
-                                <p class="text-right text-xs text-gray-400 mt-1" id="aiTimestamp">10:30 AM</p>
-                            </div>
-                        </div>
-                        <div id="aiExplanation" class="mt-3 bg-blue-50 text-blue-800 p-3 rounded-lg text-sm border-l-4 border-blue-500">
-                        </div>
+                <div id="aiResult" class="hidden bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+                    <div class="bg-gray-100 px-4 py-2 border-b flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span class="text-xs text-gray-500 ml-2">Preview WhatsApp</span>
                     </div>
-                     <div id="loader" class="mt-6 hidden items-center justify-center">
-                        <div class="loader"></div>
-                        <p class="ml-4 text-gray-600">AI sedang berpikir...</p>
+                    <div class="whatsapp-bg p-6 min-h-[200px]">
+                        <div class="bg-white p-3 rounded-lg rounded-tl-none shadow max-w-sm">
+                            <p class="text-xs font-bold text-teal-600 mb-1">AHASS Official</p>
+                            <p class="text-sm text-gray-800 leading-relaxed" id="aiMessage">...</p>
+                            <p class="text-[10px] text-gray-400 text-right mt-1" id="aiTimestamp">10:00</p>
+                        </div>
+                        
+                        <div class="mt-4 flex justify-center">
+                             <span class="text-xs bg-white/90 backdrop-blur px-3 py-1 rounded-full shadow text-gray-600 border">✨ Generated by AI Strategy</span>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </main>
 
-    <footer class="text-center p-6 mt-12 bg-gray-800 text-white">
-        <p>&copy; 2025 Slingshot Labs. Dibuat untuk Sesi Training After Sales Management.</p>
+    <footer class="text-center p-6 mt-12 text-gray-500 text-sm">
+        &copy; 2025 Training Material. Powered by Google Gemini AI.
     </footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', function () {
-            // --- CLV Calculator Logic ---
+            
+            // --- 1. LOGIC KALKULATOR CLV ---
             const aovSlider = document.getElementById('aov');
             const frequencySlider = document.getElementById('frequency');
             const lifetimeSlider = document.getElementById('lifetime');
@@ -283,92 +177,99 @@
                 const clv = aov * frequency * lifetime;
 
                 aovValue.textContent = formatRupiah(aov);
-                frequencyValue.textContent = `${frequency.toFixed(1).replace('.0', '')}x`;
-                lifetimeValue.textContent = `${lifetime.toFixed(1).replace('.0', '')} Tahun`;
+                frequencyValue.textContent = frequency + "x";
+                lifetimeValue.textContent = lifetime + " Tahun";
                 clvResult.textContent = formatRupiah(clv);
             }
 
             [aovSlider, frequencySlider, lifetimeSlider].forEach(slider => {
                 slider.addEventListener('input', calculateCLV);
             });
+            calculateCLV(); // Init
 
-            calculateCLV(); // Initial calculation
-
-            // --- AI Simulator Logic with REAL Gemini API ---
-            const GEMINI_API_KEY = "AIzaSyApaP7HXPpUXMhSC_K8MCDEnODz3NUL_sM"; // <-- GANTI DENGAN API KEY
+            // --- 2. LOGIC AI SIMULATOR (GEMINI 1.5 FLASH) ---
             
+            // ================================================================
+            const GEMINI_API_KEY = "AIzaSyApaP7HXPpUXMhSC_K8MCDEnODz3NUL_sM"; 
+            // ================================================================
+
             const generateButton = document.getElementById('generateButton');
-            const aiResult = document.getElementById('aiResult');
+            const btnText = document.getElementById('btnText');
             const loader = document.getElementById('loader');
-            const aiPrompt = document.getElementById('aiPrompt');
+            const aiResult = document.getElementById('aiResult');
             const aiMessage = document.getElementById('aiMessage');
-            const aiExplanation = document.getElementById('aiExplanation');
+            const aiPrompt = document.getElementById('aiPrompt');
 
             generateButton.addEventListener('click', async function () {
-                const userPrompt = aiPrompt.value;
+                const userPrompt = aiPrompt.value.trim();
 
-                if (userPrompt.trim() === "") {
-                    alert("Mohon masukkan skenario Anda di dalam kotak teks.");
+                // Validasi API Key
+                if (!GEMINI_API_KEY || GEMINI_API_KEY.includes("GANTI_DENGAN")) {
+                    alert("⚠️ API Key belum dipasang!\n\nSilakan edit file ini (Klik Kanan > Open with Notepad) dan masukkan API Key Google AI Studio Anda di baris bawah script.");
                     return;
                 }
 
+                if (userPrompt === "") {
+                    alert("Mohon isi skenario pelanggan terlebih dahulu.");
+                    return;
+                }
+
+                // UI Loading State
+                generateButton.disabled = true;
+                btnText.textContent = "Sedang Membuat Pesan...";
+                loader.classList.remove('hidden');
                 aiResult.classList.add('hidden');
-                loader.style.display = 'flex';
-                generateButton.disabled = true; // Menonaktifkan tombol saat proses berjalan
 
-                // System instruction untuk mengarahkan AI
-                const systemPrompt = `Anda adalah asisten CRM (Customer Relationship Management) yang sangat ahli untuk dealer motor. Tugas Anda adalah membuat draf pesan WhatsApp yang singkat, ramah, personal, dan efektif berdasarkan skenario yang diberikan. Selalu sapa pelanggan dengan namanya jika disebutkan. Jangan pernah menggunakan format JSON atau markdown. Langsung tulis pesannya saja.`;
+                // Konfigurasi AI
+                const systemPrompt = `Anda adalah Customer Service Admin profesional untuk dealer motor. 
+                Tugas: Buat pesan WhatsApp pendek, ramah, dan persuasif untuk pelanggan.
+                Gaya Bahasa: Sopan, tidak kaku (semi-formal Indonesia), gunakan 1-2 emoji yang relevan.
+                Output: HANYA teks pesan WA saja. Jangan pakai tanda kutip atau markdown bold.`;
 
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${GEMINI_API_KEY}`;
+                // URL Model Stabil (1.5 Flash)
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`;
 
                 const payload = {
-                    systemInstruction: {
-                        parts: [{ text: systemPrompt }]
-                    },
                     contents: [{
-                        parts: [{ text: userPrompt }]
-                    }]
+                        role: "user",
+                        parts: [{ text: `System: ${systemPrompt}\n\nUser Scenario: ${userPrompt}` }]
+                    }],
+                    generationConfig: {
+                        temperature: 0.7,
+                        maxOutputTokens: 200,
+                    }
                 };
 
                 try {
                     const response = await fetch(apiUrl, {
                         method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                        },
-                        body: JSON.stringify(payload),
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
                     });
 
-                    if (!response.ok) {
-                        throw new Error(`API request failed with status ${response.status}`);
-                    }
+                    if (!response.ok) throw new Error("Gagal menghubungi server AI");
 
-                    const result = await response.json();
-                    
-                    const candidate = result.candidates?.[0];
-                    let generatedText = "Maaf, terjadi kesalahan saat memproses permintaan Anda. Silakan coba lagi.";
-                    
-                    if (candidate && candidate.content?.parts?.[0]?.text) {
-                        generatedText = candidate.content.parts[0].text;
-                    }
+                    const data = await response.json();
+                    const aiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Maaf, AI tidak dapat memproses saat ini.";
 
-                    // Menampilkan hasil ke UI
-                    aiMessage.innerHTML = generatedText.replace(/\n/g, '<br>');
-                    aiExplanation.innerHTML = `<strong>Pesan ini dibuat oleh Gemini AI</strong> berdasarkan skenario Anda untuk menciptakan komunikasi yang lebih personal dan efektif.`;
-                    document.getElementById('aiTimestamp').textContent = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                    // Tampilkan Hasil
+                    aiMessage.innerHTML = aiResponseText.replace(/\n/g, "<br>");
+                    document.getElementById('aiTimestamp').textContent = new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'});
                     aiResult.classList.remove('hidden');
 
+                    // Scroll ke hasil (untuk mobile)
+                    aiResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
                 } catch (error) {
-                    console.error("Error calling Gemini API:", error);
-                    alert("Gagal terhubung dengan AI. Pastikan API Key Anda valid dan periksa koneksi internet.");
-                    aiResult.classList.add('hidden');
+                    console.error(error);
+                    alert("Terjadi kesalahan koneksi. Pastikan internet lancar dan API Key valid.");
                 } finally {
-                    loader.style.display = 'none';
-                    generateButton.disabled = false; // Mengaktifkan kembali tombol
+                    generateButton.disabled = false;
+                    btnText.textContent = "Buat Pesan Sekarang";
+                    loader.classList.add('hidden');
                 }
             });
         });
     </script>
 </body>
 </html>
-
